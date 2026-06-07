@@ -7,7 +7,12 @@
     "public": "./",
     "ignore": [
       "firebase.json",
+      "firestore.rules",
+      "firestore.indexes.json",
+      "package.json",
+      ".gitignore",
       "**/.*",
+      "node_modules",
       "**/node_modules/**"
     ],
     "rewrites": [
