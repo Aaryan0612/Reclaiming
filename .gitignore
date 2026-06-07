@@ -1,0 +1,50 @@
+# ───────────────────────────────────────
+# Node / npm
+# ───────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# ───────────────────────────────────────
+# Firebase
+# ───────────────────────────────────────
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+ui-debug.log
+
+# ───────────────────────────────────────
+# Environment & secrets
+# ───────────────────────────────────────
+.env
+.env.local
+.env.*.local
+
+# ───────────────────────────────────────
+# macOS
+# ───────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+
+# ───────────────────────────────────────
+# Editors
+# ───────────────────────────────────────
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ───────────────────────────────────────
+# Build artifacts (not applicable here,
+# but kept for future tooling)
+# ───────────────────────────────────────
+dist/
+build/
+.cache/

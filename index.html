@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wartime Focus - Exam & Study Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Desktop Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-info">
+          <div class="brand-icon">Ω</div>
+          <span class="brand-name">Wartime Focus</span>
+        </div>
+        <button class="btn-sidebar-toggle" id="btn-toggle-sidebar" title="Toggle Sidebar">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        </button>
+      </div>
+      
+      <nav>
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a class="nav-link active" data-view="dashboard">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              <span class="nav-text">Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-view="focus">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              <span class="nav-text">Focus Zone</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-view="logger">
+              <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              <span class="nav-text">Log Session</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-view="analytics">
+              <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              <span class="nav-text">Analytics</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-view="syllabus">
+              <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <span class="nav-text">Syllabus Checklist</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-view="settings">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span class="nav-text">Settings</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Sync Info -->
+      <div class="sync-status-card">
+        <div class="sync-header">
+          <span class="sync-dot" id="sidebar-sync-dot"></span>
+          <span id="sidebar-sync-text">Offline Mode</span>
+        </div>
+        <p class="sync-text" id="sidebar-sync-desc">Saving to LocalStorage.</p>
+        <button class="btn-sync-trigger" id="btn-quick-sync">Push Sync</button>
+      </div>
+    </aside>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav">
+      <a class="mobile-nav-item active" data-view="dashboard">
+        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        Home
+      </a>
+      <a class="mobile-nav-item" data-view="focus">
+        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        Focus
+      </a>
+      <a class="mobile-nav-item" data-view="logger">
+        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        Log
+      </a>
+      <a class="mobile-nav-item" data-view="analytics">
+        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Stats
+      </a>
+      <a class="mobile-nav-item" data-view="syllabus">
+        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Syllabus
+      </a>
+    </nav>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      
+      <!-- Firestore Warn Banner -->
+      <div class="cloud-alert-banner" id="cloud-api-banner">
+        <span>⚠️ Cloud Database (Firestore) API not active yet. Sync is temporarily saving locally.</span>
+        <button class="cloud-alert-btn" id="btn-resolve-cloud">Enable Firestore in Cloud</button>
+      </div>
+
+      <!-- Doom Shame Banner -->
+      <div class="shame-banner" id="doom-shame-banner">
+        <div class="shame-title">🚨 DOOM MODE ACTIVE • TARGET NOT MET</div>
+        <div class="shame-desc">
+          You failed yesterday's target of <span id="doom-target-yesterday" class="text-highlight">10.0</span> study hours (completed only <span id="doom-study-yesterday" class="text-highlight">0.0</span> hours). 
+          Your streak has reset, and visual limits are restricted. Fulfill the redemption task below to restore normal access.
+        </div>
+        <div class="redemption-progress-container">
+          <div class="redemption-progress-header">
+            <span>REDEMPTION BLOCK: 60-MIN FOCUS STUDY SESSION</span>
+            <span id="redemption-pct">0%</span>
+          </div>
+          <div class="redemption-bar">
+            <div class="redemption-bar-fill" id="redemption-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 1: DASHBOARD -->
+      <section class="view-panel active" id="view-dashboard">
+        <div class="header-area">
+          <div>
+            <h1 class="page-title">Wartime Dashboard</h1>
+            <p class="page-subtitle">Make every second count. Survival is the only option.</p>
+          </div>
+        </div>
+
+        <div class="grid-layout cols-1-2">
+          <div style="display: flex; flex-direction: column; gap: 24px;">
+            <!-- Left: Milestones Checkpoints -->
+            <div class="glass-card">
+            <h2 class="card-title">
+              Weekly Checkpoints
+              <button class="btn-small" id="btn-toggle-checkpoint-form">+ Add Checkpoint</button>
+            </h2>
+
+            <!-- Add Checkpoint Form (Inline) -->
+            <div class="checkpoint-form-inline" id="checkpoint-form-container" style="display: none; margin-bottom: 20px;">
+              <div class="form-group">
+                <label>Milestone Title</label>
+                <input type="text" id="chk-input-title" class="form-input" placeholder="e.g. Master BST & AVL trees">
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                <div class="form-group">
+                  <label>Start Date</label>
+                  <input type="date" id="chk-input-start" class="form-input">
+                </div>
+                <div class="form-group">
+                  <label>End Date</label>
+                  <input type="date" id="chk-input-end" class="form-input">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Tasks / Objectives</label>
+                <textarea id="chk-input-desc" class="form-textarea" placeholder="E.g., Learn rotations, code BST insert/delete, watch Striver video."></textarea>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <button type="button" class="btn-submit" id="btn-save-checkpoint" style="flex: 1; padding: 8px;">Save Checkpoint</button>
+                <button type="button" class="btn-preset" id="btn-cancel-checkpoint" style="padding: 8px;">Cancel</button>
+              </div>
+            </div>
+
+            <div class="checkpoint-timeline" id="checkpoint-timeline-container">
+              <!-- Dynamically populated from JS -->
+            </div>
+          </div>
+          
+          <!-- Exam Date Sheet Card -->
+          <div class="glass-card" style="border-left: 4px solid var(--color-wasted); margin-top: 24px;">
+            <h2 class="card-title" style="display: flex; justify-content: space-between; align-items: center;">
+              <span>📅 EXAM DATE SHEET</span>
+              <button class="btn-small" id="btn-toggle-exam-form">+ Add/Edit Exam</button>
+            </h2>
+            
+            <!-- Add/Edit Exam Form (Inline) -->
+            <div class="checkpoint-form-inline" id="exam-form-container" style="display: none; margin-bottom: 20px;">
+              <div class="form-group">
+                <label>Exam Subject & Title</label>
+                <input type="text" id="exam-input-subject" class="form-input" placeholder="e.g. DSA Practical & Viva">
+              </div>
+              <div class="form-group">
+                <label>Exam Type</label>
+                <select id="exam-input-type" class="form-select">
+                  <option value="Practical">Practical & Viva</option>
+                  <option value="Theory">Theory Exam</option>
+                  <option value="Viva">Oral Viva Only</option>
+                </select>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                <div class="form-group">
+                  <label>Exam Date</label>
+                  <input type="date" id="exam-input-date" class="form-input">
+                </div>
+                <div class="form-group">
+                  <label>Exam Time</label>
+                  <input type="time" id="exam-input-time" class="form-input" value="09:00">
+                </div>
+              </div>
+              <div style="display: flex; gap: 8px; margin-top: 10px;">
+                <button type="button" class="btn-submit" id="btn-save-exam" style="flex: 1; padding: 8px;">Save Exam</button>
+                <button type="button" class="btn-preset" id="btn-cancel-exam" style="padding: 8px;">Cancel</button>
+              </div>
+            </div>
+            
+            <div class="exam-list-container" id="dashboard-exam-list" style="display: flex; flex-direction: column; gap: 10px;">
+              <!-- Dynamically populated from JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Visual Countdown & Survival Metric -->
+        <div style="display: flex; flex-direction: column; gap: 24px;">
+          
+          <!-- GAMIFIED RANK & LEVEL-UP CARD -->
+          <div class="glass-card gamified-rank-card" style="border-left: 4px solid var(--color-sleep);">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+              <div>
+                <h3 class="card-title" style="margin-bottom: 2px;">🛡️ WAR-ROOM COMMAND RANK</h3>
+                <div class="rank-name" id="user-rank-display">WAR PRIVATE</div>
+              </div>
+              <div class="level-badge" id="user-level-display">LVL 1</div>
+            </div>
+            
+            <!-- Level Progress Bar -->
+            <div class="level-progress-wrapper" style="margin-bottom: 12px;">
+              <div class="level-progress-header" style="display: flex; justify-content: space-between; font-size: 10px; font-family: var(--font-mono); color: var(--text-muted); margin-bottom: 4px;">
+                <span>PROMOTION XP (STUDY MINS)</span>
+                <span id="level-xp-display">0 / 300 mins</span>
+              </div>
+              <div class="redemption-bar" style="height: 6px; background: rgba(255, 255, 255, 0.05);">
+                <div class="redemption-bar-fill" id="level-progress-fill" style="background: var(--color-sleep); width: 0%;"></div>
+              </div>
+            </div>
+            
+            <!-- Strategic Efficiency Quotient -->
+            <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.2); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border-color);">
+              <div>
+                <div style="font-size: 9px; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">STRATEGIC EFFICIENCY (SEQ)</div>
+                <div class="seq-status" id="seq-status-display" style="font-size: 11px; font-weight: 800; color: var(--color-sleep);">OPTIMAL DIRECTION</div>
+              </div>
+              <div class="seq-value" id="seq-value-display" style="font-family: var(--font-mono); font-size: 18px; font-weight: 800; color: #fff;">100%</div>
+            </div>
+          </div>
+          
+          <!-- MOVIE-STYLE BOMB TICKER CARD -->
+          <div class="glass-card digital-ticker-card">
+              <div class="ticker-header-row">
+                <span class="ticker-title">🚨 DIRECTIVE BOMB TICKER</span>
+                <div class="ticker-selectors">
+                  <button class="btn-ticker-target active" id="btn-target-checkpoint" type="button">JUNE 8 CHECKPOINT</button>
+                  <button class="btn-ticker-target" id="btn-target-exam" type="button">JUNE 20 EXAM</button>
+                </div>
+              </div>
+              
+              <!-- Digital Display -->
+              <div class="digital-display-recess">
+                <div class="digital-grid-bg"></div>
+                <div class="digital-time-value" id="movie-countdown-ticker">
+                  00d : 00h : 00m : 00s : 00cs
+                </div>
+              </div>
+              
+              <div class="ticker-footer" id="ticker-target-label">
+                Target Checkpoint: June 8, 2026 at 09:00:00 AM
+              </div>
+            </div>
+
+            <!-- JUNE 2026 CALENDAR GRID CARD -->
+            <div class="glass-card calendar-card">
+              <h3 class="card-title" style="margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;">
+                <span>📅 JUNE 2026 STATUS BOARD</span>
+                <span id="calendar-days-wasted-badge" style="font-size: 10px; color: var(--color-wasted); font-weight: 700;">6 DAYS WASTED • DEPLETING FAST</span>
+              </h3>
+              
+              <div class="calendar-grid-header">
+                <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+              </div>
+              
+              <div class="calendar-grid-body" id="june-calendar-body">
+                <!-- Dynamically populated from JS -->
+              </div>
+              
+              <div class="calendar-legend">
+                <span class="legend-item"><span class="legend-dot dot-wasted"></span> Past Wasted</span>
+                <span class="legend-item"><span class="legend-dot dot-active"></span> Today</span>
+                <span class="legend-item"><span class="legend-dot dot-checkpoint"></span> Checkpoint</span>
+                <span class="legend-item"><span class="legend-dot dot-precaution"></span> Precaution</span>
+                <span class="legend-item"><span class="legend-dot dot-exam"></span> Exams</span>
+              </div>
+            </div>
+
+            <!-- Daily Target Accountability Card -->
+            <div class="glass-card" style="padding: 18px; border-left: 4px solid var(--color-aptitude); box-shadow: 0 4px 20px rgba(245, 158, 11, 0.05);">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div class="stat-label" style="font-size: 12px; font-weight: 700; color: #fff;">
+                  🎯 DAILY TARGET METRIC: <span id="target-progress-text" class="text-highlight">0.0 / 10.0h</span>
+                </div>
+                <div class="stat-trend trend-up" style="font-weight: 700; font-family: var(--font-mono); font-size: 11px; background: rgba(16, 185, 129, 0.1); padding: 2px 8px; border-radius: 4px;" id="streak-counter-badge">
+                  🔥 0 DAY STREAK
+                </div>
+              </div>
+              <div class="redemption-bar" style="margin-top: 10px; height: 8px; background: rgba(255, 255, 255, 0.05);">
+                <div class="redemption-bar-fill" id="target-progress-fill" style="background: var(--color-aptitude); width: 0%;"></div>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 11px; color: var(--text-muted);">
+                <span>Target: <input type="number" id="input-daily-target" class="timer-custom-input" style="width: 55px; padding: 2px 4px; display: inline-block; font-size: 11px; margin: 0 4px; border-radius: 4px;" value="10" min="1" max="24" step="0.5"> hours</span>
+                <span id="streak-warning" style="font-style: italic;">Sustain streak or trigger Doom Mode.</span>
+              </div>
+            </div>
+
+            <div class="stat-grid">
+              <div class="glass-card stat-card" style="border-left: 4px solid var(--color-dsa);">
+                <div class="stat-label">
+                  <svg width="12" height="12" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  Survival Index
+                </div>
+                <div class="stat-value" id="stat-survival">0%</div>
+                <div class="stat-trend" id="stat-survival-status">Calculated from logs</div>
+              </div>
+
+              <div class="glass-card stat-card" style="border-left: 4px solid var(--color-react);">
+                <div class="stat-label">📚 Study Hours</div>
+                <div class="stat-value" id="stat-study-hrs">0.0h</div>
+                <div class="stat-trend trend-up" id="stat-study-trend">Focus limit target: 10h/day</div>
+              </div>
+
+              <div class="glass-card stat-card" style="border-left: 4px solid var(--color-wasted);">
+                <div class="stat-label">⚠️ Wasted Hours</div>
+                <div class="stat-value" id="stat-wasted-hrs">0.0h</div>
+                <div class="stat-trend trend-down" id="stat-wasted-trend">Keep below 1.5h/day</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ACTIVE COMMAND TARGET OVERLAY (LOCK BAR) -->
+        <div class="glass-card active-target-card" id="active-target-lock-panel" style="margin-bottom: 24px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span class="target-lock-indicator pulsing-red" id="active-target-lock-badge">🔒 FOCUS LOCK</span>
+              <div class="active-target-text-container">
+                <div class="active-target-title" id="active-target-title-display">NO ACTIVE COMMAND TARGET SET</div>
+                <div class="active-target-meta" id="active-target-meta-display">To start focus session and track study logs, lock an active task from Tier 1 or a College Project below.</div>
+              </div>
+            </div>
+            <button class="btn-preset" id="btn-clear-active-target" style="border: 1px dashed var(--color-wasted); color: var(--color-wasted); display: none; padding: 4px 10px; font-size: 11px;">Release Target</button>
+          </div>
+        </div>
+
+        <!-- STRATEGIC COMMAND PRIORITIZER -->
+        <div class="glass-card" style="margin-bottom: 24px;">
+          <h2 class="card-title" style="display: flex; justify-content: space-between; align-items: center;">
+            <span>🛡️ STRATEGIC COMMAND PRIORITIZER</span>
+            <span class="card-title-badge" id="prioritizer-total-badge">0 tasks pending</span>
+          </h2>
+          
+          <!-- College Practical Project Vault (Tier 0) -->
+          <div class="project-vault-section">
+            <h4 class="vault-title">🎓 COLLEGE PRACTICAL PROJECTS (TIER 0 - ULTIMATE FORCE)</h4>
+            <div class="vault-form">
+              <input type="text" id="input-project-name" class="form-input" placeholder="Enter React or DSA Practical project objective / file...">
+              <select id="select-project-type" class="form-select" style="width: 140px;">
+                <option value="react">React Project</option>
+                <option value="dsa">DSA Project</option>
+              </select>
+              <button class="btn-add-task btn-vault-add" id="btn-add-project" style="width: 100px;">Add Project</button>
+            </div>
+            <div class="vault-list" id="project-vault-list">
+              <!-- Dynamically populated Tier 0 tasks -->
+            </div>
+          </div>
+          
+          <!-- Grid of Priority Lanes -->
+          <div class="priority-lanes-grid">
+            
+            <!-- Tier 1: High Priority (Critical Survival) -->
+            <div class="priority-lane lane-t1">
+              <div class="lane-header">
+                <span class="lane-badge badge-t1">TIER 1</span>
+                <h4 class="lane-title">CRITICAL SURVIVAL (Max 3)</h4>
+              </div>
+              <div class="lane-add-form">
+                <input type="text" id="input-t1-task" class="lane-input" placeholder="Add critical task...">
+                <select id="select-t1-tag" class="lane-select">
+                  <option value="dsa">DSA</option>
+                  <option value="react">React</option>
+                  <option value="aptitude">Aptitude</option>
+                </select>
+                <button class="btn-lane-add" id="btn-add-t1">+</button>
+              </div>
+              <ul class="priority-task-list" id="lane-t1-list"></ul>
+            </div>
+            
+            <!-- Tier 2: Medium Priority (Strategic Progress) -->
+            <div class="priority-lane lane-t2">
+              <div class="lane-header">
+                <span class="lane-badge badge-t2">TIER 2</span>
+                <h4 class="lane-title">STRATEGIC PROGRESS (Max 5)</h4>
+              </div>
+              <div class="lane-add-form">
+                <input type="text" id="input-t2-task" class="lane-input" placeholder="Add strategic task...">
+                <select id="select-t2-tag" class="lane-select">
+                  <option value="dsa">DSA</option>
+                  <option value="react">React</option>
+                  <option value="aptitude">Aptitude</option>
+                </select>
+                <button class="btn-lane-add" id="btn-add-t2">+</button>
+              </div>
+              <ul class="priority-task-list" id="lane-t2-list"></ul>
+            </div>
+            
+            <!-- Tier 3: Low Priority (Routine Details) -->
+            <div class="priority-lane lane-t3">
+              <div class="lane-header">
+                <span class="lane-badge badge-t3">TIER 3</span>
+                <h4 class="lane-title">ROUTINE SHALLOW WORK</h4>
+              </div>
+              <div class="lane-add-form">
+                <input type="text" id="input-t3-task" class="lane-input" placeholder="Add routine task...">
+                <select id="select-t3-tag" class="lane-select">
+                  <option value="dsa">DSA</option>
+                  <option value="react">React</option>
+                  <option value="aptitude">Aptitude</option>
+                  <option value="other">Other</option>
+                </select>
+                <button class="btn-lane-add" id="btn-add-t3">+</button>
+              </div>
+              <ul class="priority-task-list" id="lane-t3-list"></ul>
+            </div>
+            
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: FOCUS ZONE -->
+      <section class="view-panel" id="view-focus">
+        <div class="header-area">
+          <div>
+            <h1 class="page-title">Deep Focus Zone</h1>
+            <p class="page-subtitle">Ditch the phone. Block out the noise. Execute your study blocks.</p>
+          </div>
+        </div>
+
+        <!-- Active Target indicator in Focus Zone -->
+        <div class="glass-card active-target-card" id="focus-target-lock-panel" style="margin-bottom: 24px; border-left: 4px solid var(--color-wasted);">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span class="target-lock-indicator pulsing-red" id="focus-target-lock-badge">🔒 CURRENT COMMAND DIRECTIVE</span>
+            <div class="active-target-text-container">
+              <div class="active-target-title" id="focus-target-title-display">NO ACTIVE TARGET LOCKED</div>
+              <div class="active-target-meta" id="focus-target-meta-display">Go to the Dashboard and lock a high-priority task or college project to unlock the focus timer controls.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="focus-layout">
+          <!-- Left: Large circular timer -->
+          <div class="glass-card timer-section">
+            <div class="timer-ring-container">
+              <svg class="timer-svg" viewBox="0 0 100 100">
+                <circle class="timer-ring-bg" cx="50" cy="50" r="46"/>
+                <circle class="timer-ring-progress" id="timer-ring" cx="50" cy="50" r="46" stroke-dasharray="289" stroke-dashoffset="0"/>
+              </svg>
+              <div class="timer-display">
+                <div class="timer-time" id="timer-time-display">50:00</div>
+                <div class="timer-status" id="timer-status-display">Ready to Work</div>
+              </div>
+            </div>
+
+            <div class="timer-controls">
+              <button class="btn-icon" id="btn-timer-reset">
+                <svg viewBox="0 0 24 24"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+              </button>
+              
+              <button class="btn-icon btn-primary-timer" id="btn-timer-toggle">
+                <svg viewBox="0 0 24 24" id="icon-timer-play"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+              
+              <button class="btn-icon" id="btn-timer-skip">
+                <svg viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+              </button>
+            </div>
+
+            <!-- Custom Timer Input Panel -->
+            <div class="timer-input-wrapper">
+              <span style="font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Set Custom (mins):</span>
+              <input type="number" id="input-custom-timer-min" class="timer-custom-input" value="50" min="1" max="999">
+              <button class="btn-small" id="btn-apply-custom-timer">Apply</button>
+            </div>
+
+            <button class="btn-focus-mode" id="btn-trigger-deep-focus" title="Lock a task from Dashboard first, then activate Deep Focus">
+              <svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><circle cx="12" cy="12" r="3"/></svg>
+              Activate Deep Focus Mode
+            </button>
+          </div>
+
+          <!-- Right: Presets & Context Tasks -->
+          <div style="display: flex; flex-direction: column; gap: 24px;">
+            <div class="glass-card">
+              <h3 class="card-title">Study Presets</h3>
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <button class="btn-preset active" data-duration="50" data-type="aptitude">
+                  🎯 Aptitude Blitz (50m + 10m)
+                </button>
+                <button class="btn-preset" data-duration="60" data-type="react">
+                  ⚛️ React Deep Build (60m + 10m)
+                </button>
+                <button class="btn-preset" data-duration="90" data-type="dsa">
+                  💻 DSA Rigor (90m + 15m)
+                </button>
+                <button class="btn-preset" data-duration="50" data-type="review">
+                  📝 Viva Theory Review (50m)
+                </button>
+              </div>
+            </div>
+
+            <div class="glass-card" style="flex: 1;">
+              <h3 class="card-title">Syllabus Active Targets</h3>
+              <ul class="task-list" id="focus-task-list">
+                <!-- Syncs with general checklist, showing pending targets -->
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: LOG SESSION -->
+      <section class="view-panel" id="view-logger">
+        <div class="header-area">
+          <div>
+            <h1 class="page-title">Activity Logger</h1>
+            <p class="page-subtitle">Track every block of your day. Be brutally honest about distractions.</p>
+          </div>
+        </div>
+
+        <div class="grid-layout cols-2">
+          <!-- Column 1: Log Study or Wasted Time -->
+          <div class="glass-card" style="border-top: 4px solid var(--color-dsa);">
+            <h3 class="card-title">📚 Log a Study Session</h3>
+            <form id="form-study-log">
+              <div class="form-group">
+                <label>Study Topic / Subject</label>
+                <select id="study-log-category" class="form-select" required>
+                  <option value="react">React JS</option>
+                  <option value="dsa">DSA (C++)</option>
+                  <option value="aptitude">Aptitude & DILR</option>
+                  <option value="german">German Language</option>
+                  <option value="product">How Products are Built</option>
+                  <option value="other">Other/Review</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Duration</label>
+                <div class="input-row">
+                  <button type="button" class="btn-preset study-duration-preset" data-mins="30">30m</button>
+                  <button type="button" class="btn-preset study-duration-preset active" data-mins="60">1h</button>
+                  <button type="button" class="btn-preset study-duration-preset" data-mins="120">2h</button>
+                  <button type="button" class="btn-preset study-duration-preset" data-mins="180">3h</button>
+                </div>
+                <input type="number" id="study-log-duration" class="form-input" value="60" min="1" placeholder="Custom minutes" required>
+              </div>
+              <div class="form-group">
+                <label>Study Notes / Milestones hit</label>
+                <textarea id="study-log-notes" class="form-textarea" placeholder="E.g., Coded todo app layout, finished CareerRide ratio formulas"></textarea>
+              </div>
+              <button type="submit" class="btn-submit">Submit Study Record</button>
+            </form>
+          </div>
+
+          <div class="glass-card" style="border-top: 4px solid var(--color-wasted);">
+            <h3 class="card-title">⚠️ Log Wasted Time / Distractions</h3>
+            <form id="form-waste-log">
+              <div class="form-group">
+                <label>What distracted you?</label>
+                <select id="waste-log-cause" class="form-select" required>
+                  <option value="social">Social Media (Instagram/YouTube)</option>
+                  <option value="sleep">Over-sleeping / Day-dreaming</option>
+                  <option value="phone">Phone calls / Direct Messaging</option>
+                  <option value="chat">Chatting with friends / TP</option>
+                  <option value="chores">Unnecessary chores / Travel</option>
+                  <option value="other">Other/Procrastination</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Duration Wasted</label>
+                <div class="input-row">
+                  <button type="button" class="btn-preset waste-duration-preset" data-mins="15">15m</button>
+                  <button type="button" class="btn-preset waste-duration-preset active" data-mins="30">30m</button>
+                  <button type="button" class="btn-preset waste-duration-preset" data-mins="60">1h</button>
+                  <button type="button" class="btn-preset waste-duration-preset" data-mins="120">2h</button>
+                </div>
+                <input type="number" id="waste-log-duration" class="form-input" value="30" min="1" placeholder="Custom minutes" required>
+              </div>
+              <div class="form-group">
+                <label>What triggered it? How to avoid next time?</label>
+                <textarea id="waste-log-notes" class="form-textarea" placeholder="E.g., Got stuck on a CSS bug and opened Instagram. Next time: close social browser tabs."></textarea>
+              </div>
+              <button type="submit" class="btn-submit" style="background: linear-gradient(135deg, var(--color-wasted), #b91c1c); box-shadow: var(--glow-wasted);">Submit Distraction Record</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="grid-layout cols-2" style="margin-top: 24px;">
+          <!-- Column 2: Sleep & Routine Log -->
+          <div class="glass-card" style="border-top: 4px solid var(--color-sleep);">
+            <h3 class="card-title">🛌 Log Sleep</h3>
+            <form id="form-sleep-log">
+              <div class="form-group">
+                <label>Hours of Sleep</label>
+                <input type="number" id="sleep-log-hours" class="form-input" value="7" min="1" max="24" step="0.5" required>
+              </div>
+              <div class="form-group">
+                <label>Sleep Quality</label>
+                <select id="sleep-log-quality" class="form-select" required>
+                  <option value="5">Excellent (Wake up fresh)</option>
+                  <option value="4">Good (Relaxed)</option>
+                  <option value="3" selected>Fair (Average sleep)</option>
+                  <option value="2">Poor (Interrupted)</option>
+                  <option value="1">Restless (Exhausted)</option>
+                </select>
+              </div>
+              <button type="submit" class="btn-submit" style="background: linear-gradient(135deg, var(--color-sleep), #047857); box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);">Log Sleep</button>
+            </form>
+          </div>
+
+          <div class="glass-card" style="border-top: 4px solid var(--color-routine);">
+            <h3 class="card-title">🍽️ Log Eating, Breaks & Travel (TP)</h3>
+            <form id="form-routine-log">
+              <div class="form-group">
+                <label>Activity Type</label>
+                <select id="routine-log-type" class="form-select" required>
+                  <option value="eating">Eating / Meal breaks</option>
+                  <option value="routine">Hygiene / Shower / Refresh</option>
+                  <option value="travel">Travel / Commute</option>
+                  <option value="hospital">Mom's Care / Hospital Support</option>
+                  <option value="other">General break / Walking</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Duration</label>
+                <input type="number" id="routine-log-duration" class="form-input" value="45" min="1" placeholder="Duration in minutes" required>
+              </div>
+              <button type="submit" class="btn-submit" style="background: linear-gradient(135deg, var(--color-routine), #475569); box-shadow: 0 4px 12px rgba(100, 116, 139, 0.25);">Log Activity</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: ANALYTICS -->
+      <section class="view-panel" id="view-analytics">
+        <div class="header-area">
+          <div>
+            <h1 class="page-title">Performance Analytics</h1>
+            <p class="page-subtitle">Quantify your discipline. Visual charts showing your exact time allocation.</p>
+          </div>
+        </div>
+
+        <div class="grid-layout cols-2">
+          <!-- 24-Hour Time Distribution Ring -->
+          <div class="glass-card">
+            <h3 class="card-title">Today's 24h Time Ring</h3>
+            <div class="chart-container">
+              <canvas id="canvas-24h-ring" width="300" height="300"></canvas>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; font-size: 11px; margin-top: 16px;">
+              <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: var(--color-dsa);"></span>Study</span>
+              <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: var(--color-sleep);"></span>Sleep</span>
+              <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: var(--color-wasted);"></span>Wasted</span>
+              <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: var(--color-routine);"></span>Routine</span>
+              <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: #27272a;"></span>Untracked</span>
+            </div>
+          </div>
+
+          <!-- Weekly Trends -->
+          <div class="glass-card">
+            <h3 class="card-title">Study vs Wasted Trends</h3>
+            <div class="chart-container">
+              <canvas id="canvas-trend-chart" width="400" height="300"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card" style="margin-top: 24px;">
+          <h3 class="card-title">Logged Activities History</h3>
+          <div class="table-container">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>Time / Date</th>
+                  <th>Activity Type</th>
+                  <th>Topic / Cause</th>
+                  <th>Duration</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody id="history-table-body">
+                <!-- Dynamically filled logs -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: SYLLABUS CHECKLIST -->
+      <section class="view-panel" id="view-syllabus">
+        <div class="header-area">
+          <div>
+            <h1 class="page-title">Syllabus Coverage</h1>
+            <p class="page-subtitle">Ensure no topic is left untouched before June 20th. Track missing DSA notes.</p>
+          </div>
+        </div>
+
+        <!-- AI Syllabus Checklist Generator -->
+        <div class="glass-card" style="margin-bottom: 24px; border-top: 4px solid var(--color-react);">
+          <h2 class="card-title" style="display: flex; justify-content: space-between; align-items: center;">
+            <span>🤖 AI Syllabus Parser & Checklist Generator</span>
+          </h2>
+          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.5;">
+            Paste your newline-separated syllabus topics below. Add <strong>[CRITICAL]</strong> at the end of any line to highlight critical modules. E.g.
+            <code style="display: block; background: rgba(0,0,0,0.3); padding: 6px 10px; border-radius: 6px; margin: 6px 0; font-family: var(--font-mono); font-size: 11px;">
+              Graph Traversals: BFS & DFS [CRITICAL]<br>
+              Binary Trees: AVL Rotations & Balancing
+            </code>
+          </p>
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label>Select Target Curriculum</label>
+              <select id="select-syllabus-target" class="form-select">
+                <option value="dsa">DSA Curriculum</option>
+                <option value="react">React JS Curriculum</option>
+                <option value="aptitude">Aptitude-I & DILR</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label>Add Single Topic Simply</label>
+              <div style="display: flex; gap: 8px;">
+                <input type="text" id="input-syllabus-single-text" class="form-input" placeholder="e.g. Master Redux Toolkit">
+                <button type="button" class="btn-small" id="btn-syllabus-single-add" style="width: 100px;">+ Add Topic</button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>AI Syllabus Paste Text</label>
+            <textarea id="textarea-syllabus-paste" class="form-textarea" style="min-height: 120px;" placeholder="Paste syllabus text here from your college document or AI generation..."></textarea>
+          </div>
+          
+          <div style="display: flex; gap: 12px;">
+            <button type="button" class="btn-submit" id="btn-syllabus-parse-replace" style="flex: 1; background: linear-gradient(135deg, var(--color-dsa), #7c3aed);">⚡ Parse & Overwrite Curriculum</button>
+            <button type="button" class="btn-preset" id="btn-syllabus-parse-append" style="flex: 1;">➕ Parse & Append Topics</button>
+            <button type="button" class="btn-preset" id="btn-syllabus-clear" style="border-color: rgba(239, 68, 68, 0.3); color: var(--color-wasted);">Wipe Curriculum</button>
+          </div>
+        </div>
+
+        <div class="grid-layout cols-2">
+          <!-- DSA Curriculum Tracker -->
+          <div class="glass-card" style="border-top: 4px solid var(--color-dsa);">
+            <h3 class="card-title">
+              DSA Curriculum
+              <span class="card-title-badge" id="syllabus-dsa-status">0% Done</span>
+            </h3>
+            
+            <div style="margin-bottom: 16px; border: 1px solid rgba(239, 68, 68, 0.2); background: rgba(239, 68, 68, 0.05); color: #fca5a5; padding: 12px; border-radius: 8px; font-size: 12px;">
+              <strong>⚠️ Critical Misses Identified in notes:</strong> Linked Lists implementations, BST deletion, AVL rotations, Graph algorithms (Dijkstra/MST), Dynamic Programming, and File organization details (ISAM/Hashing) are not in your folder. Verify them here as you complete.
+            </div>
+
+            <ul class="task-list" id="syllabus-dsa-list">
+              <!-- Dynamically populated syllabus tasks -->
+            </ul>
+          </div>
+
+          <!-- React & Aptitude Syllabus Tracker -->
+          <div style="display: flex; flex-direction: column; gap: 24px;">
+            <div class="glass-card" style="border-top: 4px solid var(--color-react);">
+              <h3 class="card-title">
+                React JS Curriculum
+                <span class="card-title-badge" id="syllabus-react-status">0% Done</span>
+              </h3>
+              <ul class="task-list" id="syllabus-react-list">
+                <!-- React tasks -->
+              </ul>
+            </div>
+
+            <div class="glass-card" style="border-top: 4px solid var(--color-aptitude);">
+              <h3 class="card-title">
+                Aptitude-I & DILR
+                <span class="card-title-badge" id="syllabus-aptitude-status">0% Done</span>
+              </h3>
+              <ul class="task-list" id="syllabus-aptitude-list">
+                <!-- Aptitude tasks -->
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: SETTINGS -->
+      <section class="view-panel" id="view-settings">
+        <div class="header-area">
+          <div>
+            <h1 class="page-title">System Settings</h1>
+            <p class="page-subtitle">Configure cloud syncing, manage local backups, or hard reset data.</p>
+          </div>
+        </div>
+
+        <div class="grid-layout cols-2">
+          <!-- Firebase Connection Config info -->
+          <div class="glass-card">
+            <h3 class="card-title">☁️ Firebase Firestore Sync</h3>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5;">
+              Your database is pre-configured in the application code. Since you are logged into Firebase, all your study records will automatically sync to Cloud Firestore under your project <strong>pomodoro-wartime-aaryan</strong> when the Firestore API is active.
+            </p>
+            
+            <div class="form-group">
+              <label>Real-Time Sync Status</label>
+              <div style="font-family: var(--font-mono); font-size: 13px; display: flex; align-items: center; gap: 8px; margin-top: 8px;">
+                <span class="sync-dot" id="settings-sync-dot"></span>
+                <span id="settings-sync-text">Checking API Activation...</span>
+              </div>
+            </div>
+
+            <div class="sync-credentials-panel" style="margin-top: 24px;">
+              <div class="sync-label">FIRESTORE SYNC ID (Shared across devices)</div>
+              <div class="sync-value">
+                <span id="sync-room-pin">demis-cohort-aaryan</span>
+                <button class="btn-copy" id="btn-copy-pin">COPY PIN</button>
+              </div>
+            </div>
+            
+            <div style="margin-top: 16px;">
+              <p style="font-size: 11px; color: var(--text-muted);">
+                Open this app on your phone, navigate to settings, and verify it uses the same project context or PIN to sync records in real-time.
+              </p>
+            </div>
+          </div>
+
+          <!-- Backup & Recovery -->
+          <div class="glass-card">
+            <h3 class="card-title">📦 Data Backup & Migration</h3>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">
+              Import or export your study records as a JSON file. Useful for manual backups or transferring data offline.
+            </p>
+            
+            <div style="display: flex; gap: 12px; margin-bottom: 24px;">
+              <button class="btn-preset" id="btn-export-data" style="flex: 1;">📥 Export JSON Backup</button>
+              <button class="btn-preset" id="btn-import-data-trigger" style="flex: 1;">📤 Import JSON Backup</button>
+              <input type="file" id="input-import-file" style="display: none;" accept=".json">
+            </div>
+
+            <h3 class="card-title" style="color: var(--color-wasted);">⚠️ Danger Zone</h3>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">
+              Wipe out all your logs, milestones, and syllabus progress. This action is irreversible.
+            </p>
+            <button class="btn-submit" id="btn-reset-data" style="background: linear-gradient(135deg, var(--color-wasted), #b91c1c); box-shadow: var(--glow-wasted);">Wipe All Local Storage Data</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- DEEP FOCUS OVERLAY -->
+  <div class="deep-focus-overlay" id="deep-focus-overlay">
+    <div class="deep-focus-title">DEEP FOCUS IN PROGRESS</div>
+    <div class="deep-focus-task" id="deep-focus-active-task">Task: No active target selected</div>
+    <div class="deep-focus-timer" id="deep-focus-time-display">50:00</div>
+    <div class="deep-focus-pledge">
+      "I pledge to protect this study block. My phone is away. I am not checking stats. I will execute until the chime rings."
+    </div>
+    <button class="btn-exit-focus" id="btn-exit-deep-focus">End Focus Block (Pledge Break)</button>
+  </div>
+
+  <!-- Firestore dynamic SDK loading & app scripts -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>

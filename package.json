@@ -1,0 +1,7 @@
+{
+  "name": "wartime-pomodoro",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "npx -y http-server -p 3000"
+  }
+}
